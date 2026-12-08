@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NovaCart – E-commerce Shopping System (Demo)</title>
+<meta name="claude:search" content="NovaCart is a demo online store. Browse products by category, search and filter, add items to a cart, change quantities, sign in or register, and complete a demo checkout with an order summary. Looks like a modern shop with a navy header and purple accents. Also called an e-commerce shopping website or online shopping demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#12143a;--mute:#5d6188;--line:#e3e5f2;--navy:#0b1030;--pri:#7c3aed;--pri2:#a78bfa;--ok:#16a34a;--bad:#dc2626;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1030;--card:#141a45;--ink:#eef0ff;--mute:#a4a9d6;--line:#262d65;--navy:#060920}}
+:root[data-theme="dark"]{--bg:#0b1030;--card:#141a45;--ink:#eef0ff;--mute:#a4a9d6;--line:#262d65;--navy:#060920}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+button,input,select{font:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;cursor:pointer;letter-spacing:.3px}.logo b{color:var(--pri2)}
+.nav input{flex:1;min-width:160px;padding:10px 14px;border-radius:999px;border:0;background:#ffffff1f;color:#fff}
+.nav input::placeholder{color:#c9ccf0}
+.nav a,.nav button.lk{color:#fff;background:none;border:0;cursor:pointer;padding:8px 10px;border-radius:8px;text-decoration:none}
+.nav a:hover,.nav button.lk:hover{background:#ffffff1f}
+.badge{background:var(--pri);border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:4px}
+main{max-width:1180px;margin:auto;padding:20px 18px 60px}
+.hero{background:linear-gradient(135deg,#0b1030,#4c1d95 60%,#7c3aed);color:#fff;border-radius:22px;padding:42px 30px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.6rem)}.hero p{margin:0 0 18px;color:#e6defc;max-width:460px}
+.hero .big{font-size:5rem;filter:drop-shadow(0 12px 18px #0006)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.w{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+h2{margin:26px 0 12px}
+.cats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.tools select,.tools input{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.img{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem;cursor:pointer}
+.card .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:1rem;cursor:pointer}.mute{color:var(--mute);font-size:.86rem}
+.price{font-weight:800;font-size:1.1rem}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.hero .big{display:none}}
+.item{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.item .t{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:2rem}
+.item .m{flex:1;min-width:140px}.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sum div{display:flex;justify-content:space-between;padding:5px 0}.sum .tot{font-weight:800;font-size:1.15rem;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+label{display:block;font-size:.86rem;color:var(--mute);margin:10px 0 4px}
+.f input,.f select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:.84rem;min-height:1.1em}
+.note{background:#7c3aed1f;border:1px solid var(--pri2);border-radius:10px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:24px}.detail .img{border-radius:18px;font-size:8rem;cursor:default}
+@media(max-width:700px){.detail{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.ok{color:var(--ok);font-size:3rem}
+footer{text-align:center;color:var(--mute);padding:24px;font-size:.85rem}
+.steps{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.steps span{font-size:.82rem;padding:4px 12px;border-radius:999px;background:var(--line);color:var(--mute)}.steps .a{background:var(--pri);color:#fff}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="logo" onclick="go('home')">Nova<b>Cart</b></div>
+<input id="q" type="search" placeholder="Search products…" aria-label="Search products">
+<a href="#home">Home</a><a href="#shop">Shop</a>
+<a href="#cart">Cart <span class="badge" id="cc">0</span></a>
+<button class="lk" id="acct" onclick="go('login')">Login</button>
+</div></header>
+<main id="app"></main>
+<footer>NovaCart – demo project for Functional &amp; Flow Analysis of an E-commerce Shopping System. Demo only: no real payments are taken.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const P=[
+{id:1,n:"Wireless Headphones",c:"Electronics",p:2499,e:"🎧",bg:"#ede9fe",d:"Over-ear Bluetooth headphones with deep bass and 30-hour battery.",s:12},
+{id:2,n:"Smart Watch",c:"Electronics",p:3999,e:"⌚",bg:"#dbeafe",d:"Fitness tracking, heart-rate monitor and call alerts.",s:8},
+{id:3,n:"Laptop Backpack",c:"Fashion",p:1299,e:"🎒",bg:"#fce7f3",d:"Water-resistant backpack with padded 15-inch laptop sleeve.",s:20},
+{id:4,n:"Running Shoes",c:"Fashion",p:2799,e:"👟",bg:"#dcfce7",d:"Lightweight breathable shoes with cushioned soles.",s:15},
+{id:5,n:"Sunglasses",c:"Fashion",p:899,e:"🕶️",bg:"#fef3c7",d:"UV-400 protection with a classic polarized finish.",s:25},
+{id:6,n:"Bluetooth Speaker",c:"Electronics",p:1799,e:"🔊",bg:"#e0e7ff",d:"Portable waterproof speaker with 12-hour playtime.",s:0},
+{id:7,n:"Coffee Maker",c:"Home",p:3299,e:"☕",bg:"#ffedd5",d:"Programmable drip coffee maker with reusable filter.",s:9},
+{id:8,n:"Table Lamp",c:"Home",p:749,e:"💡",bg:"#fef9c3",d:"Dimmable LED desk lamp with touch control.",s:30},
+{id:9,n:"Yoga Mat",c:"Sports",p:599,e:"🧘",bg:"#ccfbf1",d:"Non-slip 6 mm mat with carry strap.",s:40},
+{id:10,n:"Cricket Bat",c:"Sports",p:1999,e:"🏏",bg:"#fee2e2",d:"Kashmir willow bat, balanced for club-level play.",s:6},
+{id:11,n:"Gaming Mouse",c:"Electronics",p:999,e:"🖱️",bg:"#f3e8ff",d:"Ergonomic RGB mouse with adjustable DPI.",s:18},
+{id:12,n:"Desk Plant",c:"Home",p:399,e:"🪴",bg:"#d1fae5",d:"Low-maintenance indoor plant in a ceramic pot.",s:22}];
+const CATS=["All","Electronics","Fashion","Home","Sports"];
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const $=s=>document.querySelector(s);
+let st={cat:"All",q:"",sort:"pop",max:5000,cart:[],user:null,order:null};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+st.cart=ls.get("nc_cart",[]);st.user=ls.get("nc_session",null);
+const save=()=>{ls.set("nc_cart",st.cart);ls.set("nc_session",st.user)};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1800)}
+function go(v){location.hash=v}
+const count=()=>st.cart.reduce((a,i)=>a+i.q,0);
+const sub=()=>st.cart.reduce((a,i)=>a+P.find(p=>p.id==i.id).p*i.q,0);
+function add(id){const p=P.find(x=>x.id==id);if(!p.s){toast("Out of stock");return}
+ const i=st.cart.find(x=>x.id==id);if(i){if(i.q>=p.s){toast("Max stock reached");return}i.q++}else st.cart.push({id,q:1});
+ save();head();toast(p.n+" added to cart")}
+function setQ(id,d){const i=st.cart.find(x=>x.id==id),p=P.find(x=>x.id==id);i.q+=d;if(i.q>p.s)i.q=p.s;if(i.q<=0)st.cart=st.cart.filter(x=>x.id!=id);save();head();route()}
+function rm(id){st.cart=st.cart.filter(x=>x.id!=id);save();head();route()}
+function head(){$("#cc").textContent=count();$("#acct").textContent=st.user?"Hi, "+st.user.name.split(" ")[0]+" (Logout)":"Login";$("#acct").onclick=()=>{if(st.user){st.user=null;save();head();toast("Logged out");go("home")}else go("login")}}
+function tile(p){return `<div class="card"><div class="img" style="background:${p.bg}" onclick="go('product-${p.id}')">${p.e}</div><div class="in"><span class="mute">${p.c}</span><h3 onclick="go('product-${p.id}')">${p.n}</h3><div class="row"><span class="price">${inr(p.p)}</span>${p.s?`<button class="btn" onclick="add(${p.id})">Add to Cart</button>`:`<span class="mute">Out of stock</span>`}</div></div></div>`}
+function list(){let r=P.filter(p=>(st.cat=="All"||p.c==st.cat)&&p.p<=st.max&&p.n.toLowerCase().includes(st.q.toLowerCase()));
+ if(st.sort=="lo")r.sort((a,b)=>a.p-b.p);if(st.sort=="hi")r.sort((a,b)=>b.p-a.p);return r}
+function shopHTML(){const r=list();return `<h2>Shop Products</h2><div class="cats">${CATS.map(c=>`<button class="chip ${c==st.cat?"on":""}" onclick="st.cat='${c}';route()">${c}</button>`).join("")}</div>
+<div class="tools"><select onchange="st.sort=this.value;route()"><option value="pop">Sort: Popular</option><option value="lo" ${st.sort=="lo"?"selected":""}>Price: Low to High</option><option value="hi" ${st.sort=="hi"?"selected":""}>Price: High to Low</option></select>
+<label style="margin:0">Max price ${inr(st.max)} <input type="range" min="500" max="5000" step="100" value="${st.max}" oninput="st.max=+this.value;route(true)"></label><span class="mute">${r.length} items</span></div>
+${r.length?`<div class="grid">${r.map(tile).join("")}</div>`:`<div class="panel">No products match your search.</div>`}`}
+function views(v){
+ if(v=="home")return `<div class="hero"><div><h1>Shop smarter with NovaCart</h1><p>Browse, add to cart and check out in a few clicks. A demo store built for functional and flow analysis.</p><button class="btn" style="background:#fff;color:#4c1d95" onclick="go('shop')">Start Shopping</button></div><div class="big">🛍️</div></div>
+ <h2>Categories</h2><div class="grid">${CATS.slice(1).map((c,i)=>`<div class="card" style="cursor:pointer" onclick="st.cat='${c}';go('shop')"><div class="img" style="background:${P.find(p=>p.c==c).bg};aspect-ratio:3/1">${P.find(p=>p.c==c).e}</div><div class="in"><h3>${c}</h3></div></div>`).join("")}</div>
+ <h2>Featured Products</h2><div class="grid">${P.slice(0,8).map(tile).join("")}</div>`;
+ if(v=="shop")return shopHTML();
+ if(v.startsWith("product-")){const p=P.find(x=>x.id==v.slice(8));if(!p)return views("shop");
+  return `<p><button class="btn ghost" onclick="go('shop')">← Back to shop</button></p><div class="detail"><div class="img" style="background:${p.bg}">${p.e}</div><div><span class="mute">${p.c}</span><h1 style="margin:4px 0">${p.n}</h1><div class="price" style="font-size:1.6rem">${inr(p.p)}</div><p>${p.d}</p><p class="mute">${p.s?`In stock: ${p.s} available`:"Currently out of stock"}</p>${p.s?`<button class="btn" onclick="add(${p.id})">Add to Cart</button> <button class="btn ghost" onclick="add(${p.id});go('cart')">Buy Now</button>`:""}</div></div>`}
+ if(v=="cart"){if(!st.cart.length)return `<h2>Your Cart</h2><div class="panel">Your cart is empty. <button class="btn" onclick="go('shop')">Browse products</button></div>`;
+  return `<h2>Shopping Cart</h2><div class="cols"><div class="panel">${st.cart.map(i=>{const p=P.find(x=>x.id==i.id);return `<div class="item"><div class="t" style="background:${p.bg}">${p.e}</div><div class="m"><b>${p.n}</b><div class="mute">${inr(p.p)} each</div></div><div class="qty"><button onclick="setQ(${p.id},-1)" aria-label="Decrease">−</button><b>${i.q}</b><button onclick="setQ(${p.id},1)" aria-label="Increase">+</button></div><b>${inr(p.p*i.q)}</b><button class="btn ghost" onclick="rm(${p.id})">Remove</button></div>`}).join("")}</div>${summary()}</div>`}
+ if(v=="checkout"){if(!st.cart.length)return views("cart");
+  return `<div class="steps"><span>1 Cart</span><span class="a">2 Checkout</span><span>3 Confirmation</span></div><h2 style="margin-top:6px">Checkout</h2><div class="cols"><form class="panel f" id="co" onsubmit="return place(event)" novalidate>
+  <div class="note">Demo checkout only. Do not enter real card details; nothing is stored or charged.</div>
+  <div class="two"><div><label>Full name</label><input id="nm" value="${st.user?st.user.name:""}"></div><div><label>Email</label><input id="em" type="email" value="${st.user?st.user.email:""}"></div></div>
+  <label>Delivery address</label><input id="ad"><div class="two"><div><label>City</label><input id="ct"></div><div><label>PIN code</label><input id="pn" inputmode="numeric" maxlength="6"></div></div>
+  <label>Payment method (demo)</label><select id="pm"><option>Cash on Delivery</option><option>Demo UPI</option><option>Demo Card</option></select>
+  <div class="err" id="er"></div><button class="btn w" type="submit">Place Demo Order</button></form>${summary(true)}</div>`}
+ if(v=="done"){const o=st.order;if(!o)return views("home");return `<div class="panel" style="text-align:center;max-width:560px;margin:auto"><div class="ok">✔</div><h2 style="margin:0">Order Confirmed!</h2><p class="mute">Demo order <b>${o.id}</b> placed for ${o.name}. Payment: ${o.pm} (simulated).</p><div class="sum" style="text-align:left">${o.items.map(i=>`<div><span>${i.n} × ${i.q}</span><span>${inr(i.t)}</span></div>`).join("")}<div class="tot"><span>Total paid</span><span>${inr(o.total)}</span></div></div><button class="btn" onclick="go('shop')">Continue Shopping</button></div>`}
+ if(v=="login"||v=="register"){const reg=v=="register";return `<div class="panel f" style="max-width:420px;margin:30px auto"><h2 style="margin-top:0">${reg?"Create account":"Welcome back"}</h2><div class="note">Demo only. Details stay in this browser. Do not use a real password.</div>
+  <form onsubmit="return auth(event,${reg})" novalidate>${reg?`<label>Full name</label><input id="an">`:""}<label>Email</label><input id="ae" type="email"><label>Password</label><input id="ap" type="password"><div class="err" id="ar"></div><button class="btn w" type="submit">${reg?"Register":"Login"}</button></form>
+  <p class="mute" style="text-align:center">${reg?`Have an account? <a href="#login">Login</a>`:`New here? <a href="#register">Register</a>`}</p></div>`}
+ return views("home")}
+function summary(){const s=sub(),sh=s>=2000||!s?0:99,tax=Math.round(s*.05);return `<div class="panel sum"><h3 style="margin-top:0">Order Summary</h3>${st.cart.map(i=>{const p=P.find(x=>x.id==i.id);return `<div class="mute"><span>${p.n} × ${i.q}</span><span>${inr(p.p*i.q)}</span></div>`}).join("")}<div><span>Subtotal</span><span>${inr(s)}</span></div><div><span>GST (5%)</span><span>${inr(tax)}</span></div><div><span>Shipping</span><span>${sh?inr(sh):"Free"}</span></div><div class="tot"><span>Total</span><span>${inr(s+tax+sh)}</span></div>${location.hash=="#cart"?`<button class="btn w" onclick="${st.user?"go('checkout')":"toast('Please login to checkout');go('login')"}">Proceed to Checkout</button>`:""}</div>`}
+function place(e){e.preventDefault();const g=i=>$("#"+i).value.trim();let m="";
+ if(!g("nm"))m="Enter your name.";else if(!/^\S+@\S+\.\S+$/.test(g("em")))m="Enter a valid email.";else if(g("ad").length<5)m="Enter your delivery address.";else if(!g("ct"))m="Enter your city.";else if(!/^\d{6}$/.test(g("pn")))m="PIN code must be 6 digits.";
+ if(m){$("#er").textContent=m;return false}
+ const s=sub(),sh=s>=2000?0:99,tot=s+Math.round(s*.05)+sh;
+ st.order={id:"NC"+Date.now().toString().slice(-7),name:g("nm"),pm:g("pm"),total:tot,items:st.cart.map(i=>{const p=P.find(x=>x.id==i.id);return {n:p.n,q:i.q,t:p.p*i.q}})};
+ st.cart=[];save();head();go("done");return false}
+function auth(e,reg){e.preventDefault();const g=i=>$("#"+i)?$("#"+i).value.trim():"";let m="";
+ if(reg&&g("an").length<2)m="Enter your name.";else if(!/^\S+@\S+\.\S+$/.test(g("ae")))m="Enter a valid email.";else if(g("ap").length<6)m="Password needs 6+ characters.";
+ if(m){$("#ar").textContent=m;return false}
+ const users=ls.get("nc_users",{});
+ if(reg){if(users[g("ae")]){$("#ar").textContent="Email already registered.";return false}users[g("ae")]={name:g("an"),pw:g("ap")};ls.set("nc_users",users);st.user={name:g("an"),email:g("ae")};toast("Account created")}
+ else{const u=users[g("ae")];if(!u||u.pw!=g("ap")){$("#ar").textContent="Invalid email or password (register first).";return false}st.user={name:u.name,email:g("ae")};toast("Logged in")}
+ save();head();go(st.cart.length?"cart":"home");return false}
+function route(keep){const v=(location.hash||"#home").slice(1);const f=keep&&document.activeElement&&document.activeElement.type=="range";
+ if(f){const r=document.querySelector(".grid"),t=document.querySelector(".tools .mute");const l=list();t.textContent=l.length+" items";if(r)r.innerHTML=l.map(tile).join("");document.querySelector(".tools label").firstChild.textContent="Max price "+inr(st.max)+" ";return}
+ $("#app").innerHTML=views(v);if(!keep)scrollTo(0,0)}
+$("#q").addEventListener("input",e=>{st.q=e.target.value;if(location.hash!="#shop")go("shop");else route()});
+addEventListener("hashchange",()=>route());
+head();route();
+</script>
+</body>
+</html>
